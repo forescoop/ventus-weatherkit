@@ -1,0 +1,65 @@
+{
+  "forecastHourly": {
+    "name": "HourlyForecast",
+    "metadata": {
+      "attributionURL": "https://weatherkit.apple.com/legal-attribution.html",
+      "expireTime": "2026-12-15T22:00:00Z",
+      "latitude": -41.128,
+      "longitude": -71.348,
+      "readTime": "2026-12-15T20:10:00Z",
+      "units": "m",
+      "version": 1
+    },
+    "hours": [
+      {
+        "forecastStart": "2026-12-15T20:00:00Z",
+        "cloudCover": 0.456,
+        "conditionCode": "PartlyCloudy",
+        "daylight": true,
+        "humidity": 0.82,
+        "precipitationAmount": 1.2,
+        "precipitationChance": 0.4,
+        "precipitationType": "rain",
+        "pressure": 1013.2,
+        "temperature": 7.5,
+        "temperatureApparent": 5.5,
+        "uvIndex": 2,
+        "visibility": 20000,
+        "windDirection": 270,
+        "windGust": 37.04,
+        "windSpeed": 18.52
+      },
+      {
+        "forecastStart": "2026-12-15T21:00:00Z",
+        "cloudCover": 0.5,
+        "conditionCode": "Cloudy",
+        "humidity": 0.8,
+        "precipitationChance": 0.1,
+        "precipitationType": "clear",
+        "pressure": 1013.5,
+        "temperature": 7.0,
+        "temperatureApparent": 5.0,
+        "uvIndex": 1,
+        "visibility": 20000,
+        "windSpeed": 9.26
+      },
+      {
+        "forecastStart": "2026-12-15T22:00:00Z",
+        "cloudCover": 0.6,
+        "conditionCode": "Cloudy",
+        "daylight": false,
+        "humidity": 0.79,
+        "precipitationAmount": 0,
+        "precipitationChance": 0.0,
+        "precipitationType": "clear",
+        "pressure": 1014.0,
+        "temperature": 6.5,
+        "temperatureApparent": 4.5,
+        "uvIndex": 0,
+        "visibility": 20000,
+        "windDirection": 90,
+        "windSpeed": 27.78
+      }
+    ]
+  }
+}

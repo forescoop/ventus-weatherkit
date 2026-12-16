@@ -1,0 +1,11 @@
+{
+  "serviceName": "Apple Weather",
+  "logoLight@1x": "/assets/branding/en/light-1x.png",
+  "logoLight@2x": "/assets/branding/en/light-2x.png",
+  "logoLight@3x": "/assets/branding/en/light-3x.png",
+  "logoDark@1x": "/assets/branding/en/dark-1x.png",
+  "logoDark@2x": "/assets/branding/en/dark-2x.png",
+  "logoDark@3x": "/assets/branding/en/dark-3x.png",
+  "logoSquare@1x": "/assets/branding/square.png",
+  "logoSquare@2x": "/assets/branding/square@2x.png"
+}

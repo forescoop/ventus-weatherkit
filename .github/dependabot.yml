@@ -10,3 +10,8 @@ updates:
     target-branch: dev
     schedule:
       interval: monthly
+  - package-ecosystem: gradle
+    directory: "/android"
+    target-branch: dev
+    schedule:
+      interval: weekly

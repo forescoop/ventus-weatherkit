@@ -23,7 +23,9 @@ final class WeatherKitForecastServiceTests: XCTestCase {
         XCTAssertEqual(option.name, "Apple Weather")
         XCTAssertFalse(option.requiresAPIKey)
         XCTAssertTrue(option.isMixable)
-        XCTAssertNil(option.logo)
+        XCTAssertEqual(option.logo?.isRemote, true)
+        XCTAssertEqual(option.logo?.link, WeatherKitForecastService.legalPageURL)
+        XCTAssertEqual(option.logo?.accessibilityLabel, "Apple Weather")
         let provider = option.make()
         XCTAssertEqual(provider.providerName, "Apple Weather")
         XCTAssertEqual(provider.providerShortName, "APL")
@@ -172,6 +174,30 @@ final class WeatherKitForecastServiceTests: XCTestCase {
         XCTAssertEqual(first.markURL(dark: false).lastPathComponent, "light.png")
         let count = await calls.windows.count
         XCTAssertEqual(count, 1)
+    }
+}
+
+final class WeatherKitLogoTests: XCTestCase {
+    func testLogoLoadsTheAppleWeatherMarks() async throws {
+        let attribution = WeatherKitAttribution(
+            serviceName: "Apple Weather",
+            combinedMarkLightURL: URL(string: "https://example.com/light.png")!,
+            combinedMarkDarkURL: URL(string: "https://example.com/dark.png")!,
+            legalPageURL: URL(string: "https://example.com/legal")!
+        )
+        let option = WeatherKitForecastService.option(loader: WeatherKitAttributionLoader { attribution })
+        let logo = try XCTUnwrap(option.logo)
+        let remote = try await XCTUnwrapAsync(await logo.loadRemote())
+        XCTAssertEqual(remote.imageURL(isDark: false), attribution.combinedMarkLightURL)
+        XCTAssertEqual(remote.imageURL(isDark: true), attribution.combinedMarkDarkURL)
+        XCTAssertEqual(logo.destination(for: remote), attribution.legalPageURL)
+    }
+
+    func testLogoIsNilWhenAttributionFails() async throws {
+        let logo = WeatherKitForecastService.logo(loader: WeatherKitAttributionLoader { throw URLError(.notConnectedToInternet) })
+        let remote = await logo.loadRemote()
+        XCTAssertNil(remote)
+        XCTAssertEqual(logo.destination(for: nil), WeatherKitForecastService.legalPageURL)
     }
 }
 

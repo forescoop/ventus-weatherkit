@@ -12,6 +12,8 @@ import org.forescoop.ventus.data.model.TimeWeatherDeserializer
 import org.forescoop.ventus.data.provider.ForecastLocation
 import org.forescoop.ventus.data.provider.ForecastModelInfo
 import org.forescoop.ventus.data.provider.ForecastProvider
+import org.forescoop.ventus.data.provider.ProviderLogo
+import org.forescoop.ventus.data.provider.RemoteProviderLogo
 import java.util.Locale
 
 class WeatherKitForecastProvider(
@@ -26,6 +28,13 @@ class WeatherKitForecastProvider(
     override val defaultModelIds = WeatherKitModel.defaultModels
     override val requiresApiKey = false
     override val isMixable = true
+    override val logo = ProviderLogo(LEGAL_PAGE_URL, "Apple Weather") {
+        runCatching { attribution() }.getOrNull()?.let { attribution ->
+            attribution.logoUrl(dark = false, scale = LOGO_SCALE)?.let { light ->
+                RemoteProviderLogo(light, attribution.logoUrl(dark = true, scale = LOGO_SCALE), attribution.legalPageUrl)
+            }
+        }
+    }
 
     override suspend fun forecast(location: ForecastLocation, modelIds: List<String>): SpotForecast {
         val hours = client.hours(location.latitude, location.longitude, language(), location.timeZone, tokenProvider)
@@ -50,6 +59,7 @@ class WeatherKitForecastProvider(
     companion object {
         const val ID = "weatherkit"
         const val LEGAL_PAGE_URL = WeatherKitTranslator.LEGAL_PAGE_URL
+        const val LOGO_SCALE = 3
 
         val gson: Gson = GsonBuilder()
             .registerTypeAdapter(TimeWeather::class.java, TimeWeatherDeserializer())

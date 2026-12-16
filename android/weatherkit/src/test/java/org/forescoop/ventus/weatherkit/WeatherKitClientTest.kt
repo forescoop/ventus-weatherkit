@@ -76,7 +76,9 @@ class WeatherKitClientTest {
         assertEquals(listOf("weatherkit"), provider.defaultModelIds)
         assertFalse(provider.requiresApiKey)
         assertTrue(provider.isMixable)
-        assertEquals(null, provider.logo)
+        assertEquals(WeatherKitForecastProvider.LEGAL_PAGE_URL, provider.logo.link)
+        assertEquals("Apple Weather", provider.logo.contentDescription)
+        assertTrue(provider.logo.isRemote)
         assertTrue(provider.recognizes("weatherkit"))
         listOf("en", "es", "de", "fr", "pt").forEach { assertTrue(it, WeatherKitModel.summaries[it]?.containsKey("weatherkit") == true) }
     }
@@ -220,5 +222,21 @@ class WeatherKitClientTest {
         assertEquals("https://weatherkit.apple.com/attribution/en", client.sent.single().toString())
         assertEquals(listOf<String?>(null), client.tokens)
         assertEquals("https://weatherkit.apple.com/assets/branding/en/dark-1x.png", first.logoUrl(dark = true))
+    }
+
+    @Test
+    fun logoLoadsTheAppleWeatherMarks() = runBlocking {
+        val provider = provider(client { attributionBody })
+        val remote = provider.logo.loadRemote()!!
+        assertEquals("https://weatherkit.apple.com/assets/branding/en/light-3x.png", remote.imageUrl(dark = false))
+        assertEquals("https://weatherkit.apple.com/assets/branding/en/dark-3x.png", remote.imageUrl(dark = true))
+        assertEquals(WeatherKitTranslator.LEGAL_PAGE_URL, provider.logo.destination(remote))
+    }
+
+    @Test
+    fun logoIsNullWhenAttributionFails() = runBlocking {
+        val provider = provider(client(status = { 400 }))
+        assertEquals(null, provider.logo.loadRemote())
+        assertEquals(WeatherKitForecastProvider.LEGAL_PAGE_URL, provider.logo.destination(null))
     }
 }

@@ -46,13 +46,28 @@ public struct WeatherKitForecastService: ForecastProviding {
     public static let forecastHours = 240
     public static let legalPageURL = URL(string: "https://weatherkit.apple.com/legal-attribution.html")!
 
-    public static let option = ForecastProviderOption(
-        id: providerID,
-        name: "Apple Weather",
-        requiresAPIKey: false,
-        isMixable: true,
-        logo: nil
-    ) { WeatherKitForecastService() }
+    public static let option = option()
+
+    public static func option(loader: WeatherKitAttributionLoader = .shared) -> ForecastProviderOption {
+        ForecastProviderOption(
+            id: providerID,
+            name: "Apple Weather",
+            requiresAPIKey: false,
+            isMixable: true,
+            logo: logo(loader: loader)
+        ) { WeatherKitForecastService() }
+    }
+
+    public static func logo(loader: WeatherKitAttributionLoader = .shared) -> ForecastProviderLogo {
+        ForecastProviderLogo(link: legalPageURL, accessibilityLabel: "Apple Weather") {
+            guard let attribution = try? await loader.attribution() else { return nil }
+            return ForecastProviderRemoteLogo(
+                lightURL: attribution.combinedMarkLightURL,
+                darkURL: attribution.combinedMarkDarkURL,
+                link: attribution.legalPageURL
+            )
+        }
+    }
 
     public var providerName: String { "Apple Weather" }
     public var providerShortName: String { "APL" }
